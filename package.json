@@ -8,7 +8,7 @@
     "build": "  webpack --mode development",
     "dev": "node index.js"
   },
-  "author": "Dibyendu Swar",
+  "author": "Gargi Kathait",
   "license": "ISC",
   "dependencies": {
     "express": "^4.18.2",
