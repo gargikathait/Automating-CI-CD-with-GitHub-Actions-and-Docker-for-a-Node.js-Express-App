@@ -11,7 +11,7 @@ app.get('/health', (req, res) => {
 })
 
 app.get('/', (req, res) => {
-  res.send(\`<!DOCTYPE html>
+  res.send(`<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -212,9 +212,9 @@ app.get('/', (req, res) => {
     checkHealth()
   </script>
 </body>
-</html>\`)
+</html>`)
 })
 
 app.listen(port, () => {
-  console.log(\`DevFlow listening on port \${port}\`)
+  console.log(`DevFlow listening on port \${port}`)
 })
