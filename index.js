@@ -26,7 +26,7 @@ app.get('/', (req, res) => {
       --white: #f1f1ef;
       --grey: #a3a3a0;
       --line: rgba(255,255,255,.2);
-      --pixel-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='32' viewBox='0 0 26 32'%3E%3Cpath fill='%23f5f5f5' stroke='%23080808' stroke-width='1.4' d='M3 2v23l5-5 4 9 4-2-4-9h8z'/%3E%3C/svg%3E") 3 2, auto;
+      --pixel-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='34' viewBox='0 0 28 34' shape-rendering='crispEdges'%3E%3Cpath fill='%23f4f4f0' stroke='%23080808' stroke-width='1.5' d='M10 31V14c0-2 3-2 3 0V5c0-3 4-3 4 0v8-3c0-2 4-2 4 0v4-2c0-2 4-2 4 0v10c0 7-4 10-10 10z'/%3E%3C/svg%3E") 12 4, auto;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; cursor: var(--pixel-cursor); }
@@ -82,6 +82,20 @@ app.get('/', (req, res) => {
     .live { display:flex; align-items:center; gap:10px; font:10px monospace; text-transform:uppercase; }
     .live-dot { width:7px; height:7px; border-radius:50%; background:#eee; box-shadow:0 0 12px #fff; }
     footer { border-top:1px solid var(--line); padding:24px 0 34px; display:flex; justify-content:space-between; color:#888; font:10px monospace; }
+
+    /* Reference-inspired ivory canvas and dark pixel field */
+    .hero {
+      width:100vw; margin-left:calc(50% - 50vw); margin-right:calc(50% - 50vw);
+      padding-left:max(32px,calc((100vw - 1280px)/2)); padding-right:max(32px,calc((100vw - 1280px)/2));
+      background:#e9e9e6; color:#090909; min-height:650px;
+    }
+    .hero h1 { color:#090909; }
+    .hero .eyebrow,.hero .hero-copy,.hero .hero-meta,.hero .scroll-hint { color:#222; }
+    .hero .scroll-hint:before { background:#222; }
+    .hero .pixel-field { background:transparent; }
+    .hero .pixel { background:#080808; }
+    .hero .hero-bottom { color:#111; }
+    .hero .hero-copy strong { color:#080808; }
     @media(max-width:700px) {
       .shell { width:calc(100% - 32px); }
       header { height:70px; } nav { gap:14px; } nav a:not(.nav-cta) { display:none; }
