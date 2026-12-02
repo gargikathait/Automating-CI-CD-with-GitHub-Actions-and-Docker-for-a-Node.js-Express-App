@@ -29,7 +29,7 @@ app.get('/', (req, res) => {
       --pixel-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='34' viewBox='0 0 28 34' shape-rendering='crispEdges'%3E%3Cpath fill='%23f4f4f0' stroke='%23080808' stroke-width='1.5' d='M10 31V14c0-2 3-2 3 0V5c0-3 4-3 4 0v8-3c0-2 4-2 4 0v4-2c0-2 4-2 4 0v10c0 7-4 10-10 10z'/%3E%3C/svg%3E") 12 4, auto;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; cursor: var(--pixel-cursor); }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; cursor: var(--pixel-cursor); }
     body {
       margin: 0; min-height: 100vh; background: var(--black); color: var(--white);
       font-family: Arial, Helvetica, sans-serif; line-height: 1.45; overflow-x: hidden;
@@ -43,14 +43,14 @@ app.get('/', (req, res) => {
     nav { display:flex; gap:32px; align-items:center; font-size:10px; text-transform:uppercase; letter-spacing:.08em; }
     nav a { opacity:.7; transition:opacity .2s; } nav a:hover { opacity:1; }
     .nav-cta { border:1px solid var(--white); padding:10px 14px; opacity:1; }
-    .hero { min-height:670px; display:flex; flex-direction:column; justify-content:space-between; padding:72px 0 34px; position:relative; }
-    .hero-top { display:flex; justify-content:space-between; align-items:flex-start; position:relative; z-index:2; }
+    .hero { min-height:760px; display:flex; flex-direction:column; justify-content:space-between; padding:72px 0 34px; position:relative; isolation:isolate; }
+    .hero-top { display:flex; justify-content:space-between; align-items:flex-start; position:relative; z-index:2; min-height:235px; }
     .eyebrow { font:10px/1.5 monospace; letter-spacing:.12em; text-transform:uppercase; color:#aaa; }
     h1 { margin:24px 0 0; font-size:clamp(58px,9.5vw,132px); line-height:.82; letter-spacing:-.095em; font-weight:500; }
     h1 span { display:block; }
     .hero-copy { width:220px; margin-top:16px; font-size:11px; color:#aaa; }
     .hero-copy strong { color:white; font-weight:500; }
-    .pixel-field { position:absolute; inset:155px -4vw 34px; overflow:hidden; display:grid; grid-template-columns:repeat(64,1fr); grid-auto-rows:clamp(7px,1.1vw,13px); gap:2px; opacity:.95; mask-image:linear-gradient(to bottom,transparent 0%,black 17%,black 86%,transparent 100%); }
+    .pixel-field { position:absolute; z-index:0; inset:285px -4vw 76px; overflow:hidden; display:grid; grid-template-columns:repeat(64,1fr); grid-auto-rows:clamp(7px,1.1vw,13px); gap:2px; opacity:.95; mask-image:linear-gradient(to bottom,transparent 0%,black 17%,black 86%,transparent 100%); }
     .pixel { background:#f0f0ee; opacity:0; transition:opacity .22s, transform .22s; }
     .pixel.on { opacity:1; }
     .pixel-field:hover .pixel.on { transform:scale(.88); }
@@ -58,7 +58,7 @@ app.get('/', (req, res) => {
     .scroll-hint { display:flex; align-items:center; gap:12px; color:#aaa; }
     .scroll-hint:before { content:""; width:32px; height:1px; background:#aaa; }
     .hero-meta { color:#aaa; }
-    .section { border-top:1px solid var(--line); padding:88px 0; }
+    .section { border-top:1px solid var(--line); padding:88px 0; scroll-margin-top:24px; }
     .section-head { display:flex; justify-content:space-between; align-items:flex-start; gap:30px; margin-bottom:46px; }
     .section-label { font:10px monospace; color:#aaa; text-transform:uppercase; letter-spacing:.12em; }
     h2 { font-size:clamp(32px,5vw,62px); font-weight:500; letter-spacing:-.075em; line-height:.95; margin:14px 0 0; }
@@ -89,19 +89,19 @@ app.get('/', (req, res) => {
       padding-left:max(32px,calc((100vw - 1280px)/2)); padding-right:max(32px,calc((100vw - 1280px)/2));
       background:#e9e9e6; color:#090909; min-height:650px;
     }
-    .hero h1 { color:#090909; }
+    .hero h1 { color:#090909; position:relative; z-index:2; }
     .hero .eyebrow,.hero .hero-copy,.hero .hero-meta,.hero .scroll-hint { color:#222; }
     .hero .scroll-hint:before { background:#222; }
-    .hero .pixel-field { background:transparent; }
+    .hero .pixel-field { background:transparent; pointer-events:none; }
     .hero .pixel { background:#080808; }
     .hero .hero-bottom { color:#111; }
     .hero .hero-copy strong { color:#080808; }
     @media(max-width:700px) {
       .shell { width:calc(100% - 32px); }
       header { height:70px; } nav { gap:14px; } nav a:not(.nav-cta) { display:none; }
-      .hero { min-height:620px; padding-top:60px; } .hero-top { display:block; }
+      .hero { min-height:700px; padding-top:60px; } .hero-top { display:block; min-height:260px; }
       .hero-copy { width:190px; margin-left:auto; margin-top:30px; }
-      .pixel-field { inset:230px -7vw 70px; grid-template-columns:repeat(38,1fr); }
+      .pixel-field { inset:325px -7vw 82px; grid-template-columns:repeat(38,1fr); }
       .section { padding:64px 0; } .section-head { display:block; margin-bottom:30px; }
       .section-intro { margin-top:20px; width:auto; }
       .folder-stage { min-height:300px; }
@@ -110,7 +110,12 @@ app.get('/', (req, res) => {
       .step h3 { margin-top:28px; }
       footer { gap:16px; flex-direction:column; }
     }
-    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; } }
+    .reveal { opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+    .reveal.is-visible { opacity:1; transform:translateY(0); }
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; animation:none!important; }
+      .reveal { opacity:1; transform:none; }
+    }
   </style>
 </head>
 <body>
@@ -199,6 +204,23 @@ app.get('/', (req, res) => {
     <footer><span>DEVFLOW © 2026</span><span>BUILT WITH NODE.JS & EXPRESS</span><a href="https://github.com/gargikathait/Automating-CI-CD-with-GitHub-Actions-and-Docker-for-a-Node.js-Express-App" target="_blank" rel="noreferrer">SOURCE CODE ↗</a></footer>
   </div>
   <script>
+    // Reveal page sections gently as they enter the viewport.
+    const revealItems = document.querySelectorAll('.section-head, .folder-stage, .file-list, .pipeline, #stack > h2, #stack > .stack')
+    revealItems.forEach(item => item.classList.add('reveal'))
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible')
+            revealObserver.unobserve(entry.target)
+          }
+        })
+      }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' })
+      revealItems.forEach(item => revealObserver.observe(item))
+    } else {
+      revealItems.forEach(item => item.classList.add('is-visible'))
+    }
+
     const field = document.getElementById('pixel-field')
     const cols = window.matchMedia('(max-width:700px)').matches ? 38 : 64
     const rows = 22
